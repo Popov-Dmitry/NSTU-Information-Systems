@@ -17,7 +17,6 @@ namespace is_lr1
 {
     public partial class Form1 : Form
     {
-        static String correctConnectionString = "Server=127.0.0.1;Port=5432;User Id=postgres;Password=admin;Database=postgres;";
         private NpgsqlConnection connection;
 
         public Form1()
@@ -35,15 +34,8 @@ namespace is_lr1
 
         private void button1_Click(object sender, EventArgs e)
         {
-            String connectionString2 = server.Text + ";" + port.Text +";" + user.Text + ";" + password.Text + ";" + database.Text + ";";
-            try
-            {
-                connection = new NpgsqlConnection(connectionString2);
-            }
-            catch(PostgresException exception)
-            {
-                connection = new NpgsqlConnection(correctConnectionString);
-            }
+            String connectionString = server.Text + ";" + port.Text +";" + user.Text + ";" + password.Text + ";" + database.Text + ";";
+            connection = new NpgsqlConnection(connectionString);
             
             state.Text = "Init";
             openConnection.Visible = true;
@@ -59,16 +51,32 @@ namespace is_lr1
         }
         private void openConnection_Click(object sender, EventArgs e)
         {
-            connection.Open();
-            state.Text = connection.State.ToString();
-            closeConnection.Enabled = true;
-            openConnection.Enabled = false;
-            viewTable.Visible = true;
-            addRow.Visible = true;
-            deleteRow.Visible = true;
-            idRow.Visible = true;
-            nameRow.Visible = true;
-            helpLable.Visible = true;
+            try
+            {
+                connection.Open();
+                state.Text = connection.State.ToString();
+                closeConnection.Enabled = true;
+                openConnection.Enabled = false;
+                viewTable.Visible = true;
+                addRow.Visible = true;
+                deleteRow.Visible = true;
+                idRow.Visible = true;
+                nameRow.Visible = true;
+                helpLable.Visible = true;
+            }
+            catch (PostgresException exception)
+            {
+                Console.WriteLine(exception);
+                state.Text = "Error";
+                openConnection.Visible = false;
+                closeConnection.Visible = false;
+                initBtn.Enabled = true;
+                server.Enabled = true;
+                port.Enabled = true;
+                user.Enabled = true;
+                password.Enabled = true;
+                database.Enabled = true;
+            }
         }
 
         private void closeConnection_Click(object sender, EventArgs e)

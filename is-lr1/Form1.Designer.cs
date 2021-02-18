@@ -96,7 +96,7 @@
             this.user.Name = "user";
             this.user.Size = new System.Drawing.Size(100, 20);
             this.user.TabIndex = 5;
-            this.user.Text = "User ID=postgres";
+            this.user.Text = "User ID=admin";
             // 
             // password
             // 
