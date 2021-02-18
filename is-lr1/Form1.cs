@@ -11,14 +11,12 @@ using System.Windows.Forms;
 using Npgsql;
 using Mono.Security;
 
-//todo: в отчете описание использованных классов и их назначение, описание кода
-//todo: извлечь данные из бд и отобразить их в приложении (это вся 1 и 2 лаба)
 namespace is_lr1
 {
     public partial class Form1 : Form
     {
         private NpgsqlConnection connection;
-
+        
         public Form1()
         {
             InitializeComponent();
@@ -30,8 +28,9 @@ namespace is_lr1
             idRow.Visible = false;
             nameRow.Visible = false;
             helpLable.Visible = false;
+            dataGridView1.Visible = false;
+            
         }
-
         private void button1_Click(object sender, EventArgs e)
         {
             String connectionString = server.Text + ";" + port.Text +";" + user.Text + ";" + password.Text + ";" + database.Text + ";";
@@ -78,7 +77,6 @@ namespace is_lr1
                 database.Enabled = true;
             }
         }
-
         private void closeConnection_Click(object sender, EventArgs e)
         {
             connection.Close();
@@ -91,9 +89,9 @@ namespace is_lr1
             idRow.Enabled = false;
             nameRow.Enabled = false;
         }
-
         private void viewTable_Click(object sender, EventArgs e)
         {
+            dataGridView1.Visible = true;
             NpgsqlCommand command = new NpgsqlCommand("SELECT * FROM example;", connection);
             NpgsqlDataAdapter dataAdapter = new NpgsqlDataAdapter(command);
             DataSet dataSet = new DataSet();
@@ -101,7 +99,6 @@ namespace is_lr1
             dataGridView1.DataSource = dataSet.Tables[0];
             state.Text = connection.State.ToString();
         }
-
         private void addRow_Click(object sender, EventArgs e)
         {
             NpgsqlCommand command = new NpgsqlCommand("INSERT INTO example(name) values('" + nameRow.Text + "');SELECT * FROM example;", connection);
@@ -110,7 +107,6 @@ namespace is_lr1
             dataAdapter.Fill(dataSet);
             dataGridView1.DataSource = dataSet.Tables[0];
         }
-
         private void deleteRow_Click(object sender, EventArgs e)
         {
             NpgsqlCommand command = new NpgsqlCommand("DELETE FROM example WHERE(" + idRow.Text + ");SELECT * FROM example;", connection);

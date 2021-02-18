@@ -209,7 +209,7 @@
             this.Controls.Add(this.state);
             this.Controls.Add(this.initBtn);
             this.Name = "Form1";
-            this.Text = "Form1";
+            this.Text = "LR1";
             ((System.ComponentModel.ISupportInitialize) (this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
