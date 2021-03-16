@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "is-lr2", "is-lr2\is-lr2.csproj", "{36C87E74-4857-46A9-B9A3-6C11832F227B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{36C87E74-4857-46A9-B9A3-6C11832F227B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36C87E74-4857-46A9-B9A3-6C11832F227B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36C87E74-4857-46A9-B9A3-6C11832F227B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36C87E74-4857-46A9-B9A3-6C11832F227B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
