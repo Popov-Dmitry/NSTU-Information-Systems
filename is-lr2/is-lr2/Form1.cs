@@ -25,6 +25,7 @@ namespace is_lr2
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+            
             String connectionString = "Server=127.0.0.1;Port=5432;User ID=admin;Password=admin;Database=postgres;";
             try
             {
