@@ -1,4 +1,6 @@
-﻿namespace is_lr2
+﻿using System.Windows.Forms;
+
+namespace is_lr2
 {
     partial class Form1
     {
@@ -58,6 +60,7 @@
             this.listBox1.Size = new System.Drawing.Size(141, 186);
             this.listBox1.TabIndex = 3;
             this.listBox1.SelectedIndexChanged += new System.EventHandler(this.listBox1_SelectedIndexChanged);
+            this.listBox1.MouseDoubleClick += new MouseEventHandler(this.listBox1_MouseDoubleClick);
             // 
             // textBox1
             // 
