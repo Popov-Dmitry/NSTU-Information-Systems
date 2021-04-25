@@ -31,7 +31,7 @@ namespace is_lr3._1
                 dataAdapter = new NpgsqlDataAdapter(); //создание объекта класса NpgsqlDataAdapter с использованием конструктора без параметров
                 dataAdapter.SelectCommand = selectCommand; //установка свойства SelectCommand объекта класса DataSet с командой выборки всех данных из таблицы
                 dataSet = new DataSet(); //создание объекта класса DataSet
-                dataAdapter.Fill(dataSet); //заполнение объекта класса DataSet данными из таблицы  
+                dataAdapter.Fill(dataSet); //заполнение объекта класса DataAdapter данными из таблицы  
                 dataGridView1.DataSource = dataSet.Tables[0]; //заполнение dataGridView1 данными из таблицы  
             }
             catch(PostgresException exception) //если возникло исключение при создании объекта класса NpgsqlConnection
