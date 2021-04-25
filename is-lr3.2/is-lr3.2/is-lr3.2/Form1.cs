@@ -21,7 +21,7 @@ namespace is_lr3._2
         private String selectTableQuery = "select table_name from information_schema.tables where table_schema = 'public';";
         private NpgsqlDataAdapter dataAdapter;
         private DataSet dataSet;
-        private List<int> dbNameNodes = new List<int>();
+        private List<int> dbNameNodes = new List<int>(); //список индексов узлов с именами баз данных
         public Form1()
         {
             InitializeComponent();
@@ -32,15 +32,14 @@ namespace is_lr3._2
                 NpgsqlCommand selectDbCommand = new NpgsqlCommand(selectDbQuery, connection); //создание объекта класса NpgsqlCommand с коммандой выборки всех данных из таблицы
                 dataAdapter = new NpgsqlDataAdapter(selectDbCommand); //создание объекта класса NpgsqlDataAdapter, передавая в конструкторе объект класса NpgsqlCommand
                 dataSet = new DataSet(); //создание объекта класса DataSet
-                dataAdapter.Fill(dataSet); //заполнение объекта класса DataSet данными из таблицы  
-                int i = 0;
-                foreach (DataRow row in dataSet.Tables[0].Rows) //заполнение treeView1 данными из таблицы  
+                dataAdapter.Fill(dataSet); //заполнение объекта класса DataAdapter данными из таблицы  
+                int i = 0; //счетчик
+                foreach (DataRow row in dataSet.Tables[0].Rows) //перебор всех строк из dataSet
                 {
-                    treeView1.Nodes.Add(new TreeNode(row["datname"].ToString()));
-                    dbNameNodes.Add(i);
-                    i++;
+                    treeView1.Nodes.Add(new TreeNode(row["datname"].ToString())); //заполнение treeView1 данными из dataAdapter 
+                    dbNameNodes.Add(i); //запоминаем индекс узла с названием базы данных
+                    i++; //инкремент счетчика
                 }
-                
             }
             catch(PostgresException exception) //если возникло исключение при создании объекта класса NpgsqlConnection
             {
@@ -48,29 +47,29 @@ namespace is_lr3._2
             }
         }
 
-        private void treeView1_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e)
+        private void treeView1_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e) //обработчик события двойного щелчка мыши по узлу treeView1
         {
-            if (dbNameNodes.Contains(e.Node.Index))
+            if (dbNameNodes.Contains(e.Node.Index)) //проверка на нажатие по узлу содержащему имя базы данных
             {
-                NpgsqlCommand selectTableCommand = new NpgsqlCommand(selectTableQuery, connection); //создание объекта класса NpgsqlCommand с коммандой выборки всех данных из таблицы
+                NpgsqlCommand selectTableCommand = new NpgsqlCommand(selectTableQuery, connection); //создание объекта класса NpgsqlCommand с коммандой выборки всех баз данных
                 dataAdapter = new NpgsqlDataAdapter(selectTableCommand); //создание объекта класса NpgsqlDataAdapter, передавая в конструкторе объект класса NpgsqlCommand
                 dataSet = new DataSet(); //создание объекта класса DataSet
-                dataAdapter.Fill(dataSet); //заполнение объекта класса DataSet данными из таблицы  
-                foreach (DataRow row in dataSet.Tables[0].Rows) //заполнение treeView1 данными из таблицы  
+                dataAdapter.Fill(dataSet); //заполнение объекта класса DataAdapter данными из dataSet  
+                foreach (DataRow row in dataSet.Tables[0].Rows) //перебор всех строк из dataSet
                 {
-                    treeView1.Nodes[e.Node.Index].Nodes.Add(new TreeNode(row["table_name"].ToString()));
+                    treeView1.Nodes[e.Node.Index].Nodes.Add(new TreeNode(row["table_name"].ToString())); //заполнение treeView1 данными с именами таблиц
                 }
             }
         }
 
-        private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e) //обработчик события щелчка мыши по узлу treeView1
         {
-            if (!dbNameNodes.Contains(e.Node.Index))
+            if (!dbNameNodes.Contains(e.Node.Index)) //проверка на нажатие по узлу не содержащему имя базы данных (содержащему имя таблицы)
             {
                 NpgsqlCommand selectTableCommand = new NpgsqlCommand("SELECT * FROM " + e.Node.Text, connection); //создание объекта класса NpgsqlCommand с коммандой выборки всех данных из таблицы
                 dataAdapter = new NpgsqlDataAdapter(selectTableCommand); //создание объекта класса NpgsqlDataAdapter, передавая в конструкторе объект класса NpgsqlCommand
                 dataSet = new DataSet(); //создание объекта класса DataSet
-                dataAdapter.Fill(dataSet); //заполнение объекта класса DataSet данными из таблицы 
+                dataAdapter.Fill(dataSet); //заполнение объекта класса DataAdapter данными из таблицы 
                 dataGridView1.DataSource = dataSet.Tables[0]; //заполнение dataGridView1 данными из таблицы  
             }
         }
