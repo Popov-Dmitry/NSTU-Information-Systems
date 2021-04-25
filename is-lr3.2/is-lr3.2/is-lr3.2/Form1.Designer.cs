@@ -38,15 +38,17 @@
             // 
             this.treeView1.Location = new System.Drawing.Point(12, 30);
             this.treeView1.Name = "treeView1";
-            this.treeView1.Size = new System.Drawing.Size(313, 408);
+            this.treeView1.Size = new System.Drawing.Size(176, 408);
             this.treeView1.TabIndex = 0;
+            this.treeView1.NodeMouseClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.treeView1_NodeMouseClick);
+            this.treeView1.NodeMouseDoubleClick += new System.Windows.Forms.TreeNodeMouseClickEventHandler(this.treeView1_NodeMouseDoubleClick);
             // 
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(331, 30);
+            this.dataGridView1.Location = new System.Drawing.Point(194, 30);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(457, 408);
+            this.dataGridView1.Size = new System.Drawing.Size(594, 408);
             this.dataGridView1.TabIndex = 1;
             // 
             // Form1
