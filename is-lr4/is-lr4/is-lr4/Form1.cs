@@ -28,7 +28,7 @@ namespace is_lr4
                 "--host localhost --port 5432 --username admin --format custom --blobs --verbose --file "+ path + " postgres"); //запуск процесса pg_dump.exe с параметрами и указанием пути сохранения дампа
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object sender, EventArgs e) //обработчик клика по кнопке "Восстановить БД"
         {
             string path = Interaction.InputBox("Укажите путь к файлу загружаемой БД:", "Загрузка БД", 
                 "E:/save.backup"); //строка пути до места хранения дампа БД, получаемая из диалогового окна
@@ -36,7 +36,7 @@ namespace is_lr4
                 "-d postgres -h localhost -U admin -p 5432 " + path); //запуск процесса pg_restore.exe с параметрами и указанием пути до сохраненного дампа
         }
         
-        private void toolStripMenuItem1_Click(object sender, EventArgs e)
+        private void toolStripMenuItem1_Click(object sender, EventArgs e) //обработчик клика по пункту меню "Сохранить БД"
         {
             string path = Interaction.InputBox("Укажите путь до места сохранения БД", "Сохранение БД", 
                 "E:/save.backup"); //строка пути до места сохранения дампа БД, получаемая из диалогового окна
@@ -44,7 +44,7 @@ namespace is_lr4
                 "--host localhost --port 5432 --username admin --format custom --blobs --verbose --file "+ path + " postgres"); //запуск процесса pg_dump.exe с параметрами и указанием пути сохранения дампа
         }
 
-        private void toolStripMenuItem2_Click(object sender, EventArgs e)
+        private void toolStripMenuItem2_Click(object sender, EventArgs e) //обработчик клика по пункту меню "Восстановить БД"
         {
             string path = Interaction.InputBox("Введите путь к файлу загружаемой БД:", "Загрузка БД", 
                 "E:/save.backup"); //строка пути до места хранения дампа БД, получаемая из диалогового окна
