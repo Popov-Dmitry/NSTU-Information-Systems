@@ -132,7 +132,7 @@ namespace is_rgr
                     break;
             }
 
-            label3.Text = "Дата: " + DateTime.Today.ToString();
+            label3.Text = "Дата: " + DateTime.Today;
         }
     }
 }
