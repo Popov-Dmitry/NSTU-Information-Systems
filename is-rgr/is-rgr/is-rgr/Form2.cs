@@ -57,6 +57,7 @@ namespace is_rgr
         {
             var changedRows = ((DataTable)dataGridView1.DataSource).GetChanges(DataRowState.Modified); //получаем изменения в таблице
             var addedRows = ((DataTable)dataGridView1.DataSource).GetChanges(DataRowState.Added); //получаем изменения в таблице
+            var deletedRows = ((DataTable)dataGridView1.DataSource).GetChanges(DataRowState.Deleted); //получаем изменения в таблице
 
             if (changedRows != null) //если изменения есть
             {
@@ -119,7 +120,35 @@ namespace is_rgr
                 }
                 connection.Close();
             }
-            if (changedRows == null && addedRows == null) //если изменений нет
+            if (deletedRows != null) //если изменения есть
+            {
+                connection.Open();
+                foreach (DataRow row in deletedRows.Rows) //цикл перебора всех измененных строк
+                {
+                    NpgsqlCommand deleteCommand = null;
+                    switch (treeView1.SelectedNode.Index)
+                    {
+                        case 0: deleteCommand = new NpgsqlCommand(
+                                "DELETE FROM cars WHERE id = " + row["id", DataRowVersion.Original] + ";", connection);
+                                break;
+                        case 1: deleteCommand = new NpgsqlCommand(
+                                "DELETE FROM repairs WHERE id = " + row["id", DataRowVersion.Original] + ";", connection);
+                            break;
+                        case 2: deleteCommand = new NpgsqlCommand(
+                                "DELETE FROM type WHERE id = " + row["id", DataRowVersion.Original] + ";", connection);
+                            break;
+                        case 3:
+                            deleteCommand = new NpgsqlCommand(
+                                "DELETE FROM workers WHERE id = " + row["id", DataRowVersion.Original] + ";", connection);
+                            break;
+                    }
+
+                    dataAdapter.DeleteCommand = deleteCommand; //установка свойства UpdateCommand объекта класса DataSet с командой обновления записи в таблице
+                    dataAdapter.DeleteCommand.ExecuteNonQuery();
+                }
+                connection.Close();
+            }
+            if (changedRows == null && addedRows == null && deletedRows == null) //если изменений нет
             {
                 MessageBox.Show("Нет изменений для обновления", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error); //вывести об этом сообщение
             }
