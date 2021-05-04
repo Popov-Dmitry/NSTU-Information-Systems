@@ -56,6 +56,8 @@ namespace is_rgr
         private void button2_Click(object sender, EventArgs e)
         {
             var changedRows = ((DataTable)dataGridView1.DataSource).GetChanges(DataRowState.Modified); //получаем изменения в таблице
+            var addedRows = ((DataTable)dataGridView1.DataSource).GetChanges(DataRowState.Added); //получаем изменения в таблице
+
             if (changedRows != null) //если изменения есть
             {
                 foreach (DataRow row in changedRows.Rows) //цикл перебора всех измененных строк
@@ -85,7 +87,39 @@ namespace is_rgr
                     dataAdapter.Update(dataSet.Tables[0]); //обновление данных в таблице БД
                 }
             }
-            else //если изменений нет
+            if (addedRows != null) //если изменения есть
+            {
+                connection.Open();
+                foreach (DataRow row in addedRows.Rows) //цикл перебора всех измененных строк
+                {
+                    NpgsqlCommand insertCommand = null;
+                    switch (treeView1.SelectedNode.Index)
+                    {
+                        case 0: insertCommand = new NpgsqlCommand(
+                            "INSERT INTO cars (type_id, registration_number, date_of_receipt, malfunction_description, repair_completion_date, cost) VALUES (" + 
+                                row["type_id"] + ", '" + row["registration_number"] + "', '" + row["date_of_receipt"] + "', '" + row["malfunction_description"] +
+                                "', '" + row["repair_completion_date"] + "', " + row["cost"] + ");", connection);
+                                break;
+                        case 1: insertCommand = new NpgsqlCommand(
+                                "INSERT INTO repairs (type_id, car_id) VALUES (" + row["type_id"] + ", " + row["car_id"] + ");", connection);
+                            break;
+                        case 2: insertCommand = new NpgsqlCommand(
+                                "INSERT INTO type (name) VALUES ('" + row["name"] + "');", connection);
+                            break;
+                        case 3:
+                            insertCommand = new NpgsqlCommand(
+                                "INSERT INTO workers (first_name, last_name, specialty, employment_date, car_id) VALUES ('" +
+                                row["first_name"] + "', '" + row["last_name"] + "', '" + row["specialty"] + "', '" +
+                                row["employment_date"] + "',  " + row["car_id"] + ");", connection);
+                            break;
+                    }
+
+                    dataAdapter.InsertCommand = insertCommand; //установка свойства UpdateCommand объекта класса DataSet с командой обновления записи в таблице
+                    dataAdapter.InsertCommand.ExecuteNonQuery();
+                }
+                connection.Close();
+            }
+            if (changedRows == null && addedRows == null) //если изменений нет
             {
                 MessageBox.Show("Нет изменений для обновления", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error); //вывести об этом сообщение
             }
