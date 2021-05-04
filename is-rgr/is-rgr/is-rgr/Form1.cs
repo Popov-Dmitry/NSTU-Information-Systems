@@ -13,9 +13,17 @@ namespace is_rgr
 {
     public partial class Form1 : Form
     {
+        private Form2 form2;
         public Form1()
         {
             InitializeComponent();
+            form2 = new Form2(this);
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            form2.Show();
+            Hide();
         }
     }
 }
