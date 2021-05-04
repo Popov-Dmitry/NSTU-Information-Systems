@@ -65,7 +65,6 @@ namespace is_rgr
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(583, 221);
             this.label2.TabIndex = 2;
-            this.label2.Text = "label2";
             // 
             // label3
             // 
@@ -74,7 +73,7 @@ namespace is_rgr
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(169, 33);
             this.label3.TabIndex = 3;
-            this.label3.Text = "label3";
+            this.label3.Text = "Дата: _______";
             // 
             // label4
             // 

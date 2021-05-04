@@ -134,6 +134,5 @@ namespace is_rgr
 
             label3.Text = "Дата: " + DateTime.Today.ToString();
         }
-        
     }
 }

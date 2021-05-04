@@ -15,11 +15,13 @@ namespace is_rgr
     {
         private Form2 form2;
         private Form3 form3;
+        private Form4 form4;
         public Form1()
         {
             InitializeComponent();
             form2 = new Form2(this);
             form3 = new Form3(this);
+            form4 = new Form4(this);
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -31,6 +33,12 @@ namespace is_rgr
         private void button2_Click(object sender, EventArgs e)
         {
             form3.Show();
+            Hide();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            form4.Show();
             Hide();
         }
     }
