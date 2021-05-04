@@ -791,7 +791,7 @@ true posixrules
       <ObjectId>13366</ObjectId>
       <Comment>default administrative connection database</Comment>
       <Owner>admin</Owner>
-      <IntrospectionStateNumber>1739</IntrospectionStateNumber>
+      <IntrospectionStateNumber>1744</IntrospectionStateNumber>
       <Current>1</Current>
       <Relations>sequence|table|16788|16790|1
 sequence|table|16834|16836|1
@@ -800,6 +800,7 @@ sequence|table|25026|25028|1
 sequence|table|25035|25037|1
 sequence|table|25044|25046|1
 sequence|table|25061|25063|1
+sequence|table|25085|25087|1
 </Relations>
     </database>
     <database id="3" parent="1" name="users">
@@ -890,7 +891,7 @@ UC/10
 </Acl>
       <StateNumber>276</StateNumber>
       <Owner>admin</Owner>
-      <IntrospectionStateNumber>1740</IntrospectionStateNumber>
+      <IntrospectionStateNumber>1745</IntrospectionStateNumber>
       <Current>1</Current>
     </schema>
     <extension id="22" parent="2" name="adminpack">
@@ -1028,25 +1029,31 @@ UC/10
       <StateNumber>1732</StateNumber>
       <DataType>integer|0s</DataType>
     </sequence>
-    <sequence id="40" parent="21" name="type_id_seq">
+    <sequence id="40" parent="21" name="test_id_seq">
+      <ObjectId>25085</ObjectId>
+      <Owner>admin</Owner>
+      <StateNumber>1741</StateNumber>
+      <DataType>integer|0s</DataType>
+    </sequence>
+    <sequence id="41" parent="21" name="type_id_seq">
       <ObjectId>25035</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1719</StateNumber>
       <DataType>integer|0s</DataType>
     </sequence>
-    <sequence id="41" parent="21" name="users_id_seq">
+    <sequence id="42" parent="21" name="users_id_seq">
       <ObjectId>16776</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1038</StateNumber>
       <DataType>bigint|0s</DataType>
     </sequence>
-    <sequence id="42" parent="21" name="workers_id_seq">
+    <sequence id="43" parent="21" name="workers_id_seq">
       <ObjectId>25026</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1714</StateNumber>
       <DataType>integer|0s</DataType>
     </sequence>
-    <object-type id="43" parent="21" name="drivetype">
+    <object-type id="44" parent="21" name="drivetype">
       <ObjectId>16407</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>504</StateNumber>
@@ -1056,42 +1063,47 @@ RWD
 AWD</Labels>
       <SubCategory>enum</SubCategory>
     </object-type>
-    <table id="44" parent="21" name="articles">
+    <table id="45" parent="21" name="articles">
       <ObjectId>16790</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1163</StateNumber>
     </table>
-    <table id="45" parent="21" name="cars">
+    <table id="46" parent="21" name="cars">
       <ObjectId>25046</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1729</StateNumber>
     </table>
-    <table id="46" parent="21" name="comments">
+    <table id="47" parent="21" name="comments">
       <ObjectId>16836</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1195</StateNumber>
     </table>
-    <table id="47" parent="21" name="repairs">
+    <table id="48" parent="21" name="repairs">
       <ObjectId>25063</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1732</StateNumber>
     </table>
-    <table id="48" parent="21" name="type">
+    <table id="49" parent="21" name="test">
+      <ObjectId>25087</ObjectId>
+      <Owner>admin</Owner>
+      <StateNumber>1741</StateNumber>
+    </table>
+    <table id="50" parent="21" name="type">
       <ObjectId>25037</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1724</StateNumber>
     </table>
-    <table id="49" parent="21" name="users">
+    <table id="51" parent="21" name="users">
       <ObjectId>16778</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1045</StateNumber>
     </table>
-    <table id="50" parent="21" name="workers">
+    <table id="52" parent="21" name="workers">
       <ObjectId>25028</ObjectId>
       <Owner>admin</Owner>
       <StateNumber>1738</StateNumber>
     </table>
-    <routine id="51" parent="21" name="add_student">
+    <routine id="53" parent="21" name="add_student">
       <ObjectId>16769</ObjectId>
       <Owner>admin</Owner>
       <SourceTextLength>118</SourceTextLength>
@@ -1102,7 +1114,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="52" parent="21" name="add_to_trigger">
+    <routine id="54" parent="21" name="add_to_trigger">
       <ObjectId>16523</ObjectId>
       <Owner>admin</Owner>
       <SourceTextLength>298</SourceTextLength>
@@ -1112,7 +1124,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="53" parent="21" name="addsalon">
+    <routine id="55" parent="21" name="addsalon">
       <ObjectId>16503</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1128,7 +1140,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="54" parent="21" name="compare">
+    <routine id="56" parent="21" name="compare">
       <ObjectId>16545</ObjectId>
       <Owner>admin</Owner>
       <SourceTextLength>64</SourceTextLength>
@@ -1139,7 +1151,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="55" parent="21" name="compare">
+    <routine id="57" parent="21" name="compare">
       <ObjectId>16544</ObjectId>
       <Owner>admin</Owner>
       <SourceTextLength>64</SourceTextLength>
@@ -1150,7 +1162,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="56" parent="21" name="delete_car">
+    <routine id="58" parent="21" name="delete_car">
       <ObjectId>16509</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1166,7 +1178,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="57" parent="21" name="delete_manuf">
+    <routine id="59" parent="21" name="delete_manuf">
       <ObjectId>16553</ObjectId>
       <Owner>admin</Owner>
       <SourceTextLength>183</SourceTextLength>
@@ -1176,7 +1188,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="58" parent="21" name="delete_sale">
+    <routine id="60" parent="21" name="delete_sale">
       <ObjectId>16513</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1192,7 +1204,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="59" parent="21" name="delete_seller">
+    <routine id="61" parent="21" name="delete_seller">
       <ObjectId>16516</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1208,7 +1220,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="60" parent="21" name="delete_student">
+    <routine id="62" parent="21" name="delete_student">
       <ObjectId>16767</ObjectId>
       <Owner>admin</Owner>
       <SourceTextLength>98</SourceTextLength>
@@ -1219,7 +1231,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="61" parent="21" name="deletesalon">
+    <routine id="63" parent="21" name="deletesalon">
       <ObjectId>16507</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1235,7 +1247,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="62" parent="21" name="insert_manuf">
+    <routine id="64" parent="21" name="insert_manuf">
       <ObjectId>16557</ObjectId>
       <Owner>admin</Owner>
       <SourceTextLength>386</SourceTextLength>
@@ -1245,7 +1257,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="63" parent="21" name="new_car">
+    <routine id="65" parent="21" name="new_car">
       <ObjectId>16508</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1261,7 +1273,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="64" parent="21" name="new_sale">
+    <routine id="66" parent="21" name="new_sale">
       <ObjectId>16512</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1277,7 +1289,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="65" parent="21" name="new_seller">
+    <routine id="67" parent="21" name="new_seller">
       <ObjectId>16515</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1293,7 +1305,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <Rows>0.0</Rows>
     </routine>
-    <routine id="66" parent="21" name="rating">
+    <routine id="68" parent="21" name="rating">
       <ObjectId>16473</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1308,7 +1320,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <ReturnsSet>1</ReturnsSet>
     </routine>
-    <routine id="67" parent="21" name="recomendation">
+    <routine id="69" parent="21" name="recomendation">
       <ObjectId>16500</ObjectId>
       <Owner>admin</Owner>
       <Acl>X/10
@@ -1323,7 +1335,7 @@ AWD</Labels>
       <RoutineKind>function</RoutineKind>
       <ReturnsSet>1</ReturnsSet>
     </routine>
-    <column id="68" parent="44" name="id">
+    <column id="70" parent="45" name="id">
       <Position>1</Position>
       <DataType>bigint|0s</DataType>
       <NotNull>1</NotNull>
@@ -1331,37 +1343,37 @@ AWD</Labels>
       <DefaultExpression>nextval(&apos;articles_id_seq&apos;::regclass)</DefaultExpression>
       <TypeId>20</TypeId>
     </column>
-    <column id="69" parent="44" name="title">
+    <column id="71" parent="45" name="title">
       <Position>2</Position>
       <DataType>text|0s</DataType>
       <StateNumber>1042</StateNumber>
       <TypeId>25</TypeId>
     </column>
-    <column id="70" parent="44" name="content">
+    <column id="72" parent="45" name="content">
       <Position>3</Position>
       <DataType>text|0s</DataType>
       <StateNumber>1042</StateNumber>
       <TypeId>25</TypeId>
     </column>
-    <column id="71" parent="44" name="user_id">
+    <column id="73" parent="45" name="user_id">
       <Position>5</Position>
       <DataType>bigint|0s</DataType>
       <StateNumber>1042</StateNumber>
       <TypeId>20</TypeId>
     </column>
-    <column id="72" parent="44" name="timestamp">
+    <column id="74" parent="45" name="timestamp">
       <Position>6</Position>
       <DataType>date|0s</DataType>
       <StateNumber>1149</StateNumber>
       <TypeId>1082</TypeId>
     </column>
-    <column id="73" parent="44" name="views">
+    <column id="75" parent="45" name="views">
       <Position>7</Position>
       <DataType>bigint|0s</DataType>
       <StateNumber>1163</StateNumber>
       <TypeId>20</TypeId>
     </column>
-    <index id="74" parent="44" name="articles_pk">
+    <index id="76" parent="45" name="articles_pk">
       <ObjectId>16797</ObjectId>
       <StateNumber>1149</StateNumber>
       <ColNames>id</ColNames>
@@ -1371,14 +1383,14 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>3124</ClassIds>
     </index>
-    <key id="75" parent="44" name="articles_pk">
+    <key id="77" parent="45" name="articles_pk">
       <ObjectId>16798</ObjectId>
       <StateNumber>1042</StateNumber>
       <ColNames>id</ColNames>
       <Primary>1</Primary>
       <UnderlyingIndexName>articles_pk</UnderlyingIndexName>
     </key>
-    <foreign-key id="76" parent="44" name="articles_users_id_fk">
+    <foreign-key id="78" parent="45" name="articles_users_id_fk">
       <ObjectId>16799</ObjectId>
       <StateNumber>1045</StateNumber>
       <ColNames>user_id</ColNames>
@@ -1389,7 +1401,7 @@ AWD</Labels>
       <RefColNames>id</RefColNames>
       <OnUpdate>cascade</OnUpdate>
     </foreign-key>
-    <column id="77" parent="45" name="id">
+    <column id="79" parent="46" name="id">
       <Position>1</Position>
       <DataType>integer|0s</DataType>
       <NotNull>1</NotNull>
@@ -1397,43 +1409,43 @@ AWD</Labels>
       <DefaultExpression>nextval(&apos;cars_id_seq&apos;::regclass)</DefaultExpression>
       <TypeId>23</TypeId>
     </column>
-    <column id="78" parent="45" name="type_id">
+    <column id="80" parent="46" name="type_id">
       <Position>2</Position>
       <DataType>integer|0s</DataType>
       <StateNumber>1724</StateNumber>
       <TypeId>23</TypeId>
     </column>
-    <column id="79" parent="45" name="registration_number">
+    <column id="81" parent="46" name="registration_number">
       <Position>3</Position>
       <DataType>varchar(16)|0s</DataType>
       <StateNumber>1724</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="80" parent="45" name="date_of_receipt">
+    <column id="82" parent="46" name="date_of_receipt">
       <Position>4</Position>
       <DataType>date|0s</DataType>
       <StateNumber>1724</StateNumber>
       <TypeId>1082</TypeId>
     </column>
-    <column id="81" parent="45" name="malfunction_description">
+    <column id="83" parent="46" name="malfunction_description">
       <Position>5</Position>
       <DataType>text|0s</DataType>
       <StateNumber>1724</StateNumber>
       <TypeId>25</TypeId>
     </column>
-    <column id="82" parent="45" name="repair_completion_date">
+    <column id="84" parent="46" name="repair_completion_date">
       <Position>6</Position>
       <DataType>date|0s</DataType>
       <StateNumber>1724</StateNumber>
       <TypeId>1082</TypeId>
     </column>
-    <column id="83" parent="45" name="cost">
+    <column id="85" parent="46" name="cost">
       <Position>7</Position>
       <DataType>integer|0s</DataType>
       <StateNumber>1729</StateNumber>
       <TypeId>23</TypeId>
     </column>
-    <index id="84" parent="45" name="cars_id_uindex">
+    <index id="86" parent="46" name="cars_id_uindex">
       <ObjectId>25058</ObjectId>
       <StateNumber>1725</StateNumber>
       <ColNames>id</ColNames>
@@ -1442,7 +1454,7 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>1978</ClassIds>
     </index>
-    <index id="85" parent="45" name="cars_pk">
+    <index id="87" parent="46" name="cars_pk">
       <ObjectId>25059</ObjectId>
       <StateNumber>1726</StateNumber>
       <ColNames>id</ColNames>
@@ -1452,14 +1464,14 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>1978</ClassIds>
     </index>
-    <key id="86" parent="45" name="cars_pk">
+    <key id="88" parent="46" name="cars_pk">
       <ObjectId>25060</ObjectId>
       <StateNumber>1726</StateNumber>
       <ColNames>id</ColNames>
       <Primary>1</Primary>
       <UnderlyingIndexName>cars_pk</UnderlyingIndexName>
     </key>
-    <foreign-key id="87" parent="45" name="cars_type_id_fk">
+    <foreign-key id="89" parent="46" name="cars_type_id_fk">
       <ObjectId>25053</ObjectId>
       <StateNumber>1724</StateNumber>
       <ColNames>type_id</ColNames>
@@ -1469,7 +1481,7 @@ AWD</Labels>
       <RefKeyName>type_pk</RefKeyName>
       <RefColNames>id</RefColNames>
     </foreign-key>
-    <column id="88" parent="46" name="id">
+    <column id="90" parent="47" name="id">
       <Position>1</Position>
       <DataType>bigint|0s</DataType>
       <NotNull>1</NotNull>
@@ -1477,35 +1489,35 @@ AWD</Labels>
       <DefaultExpression>nextval(&apos;comments_id_seq&apos;::regclass)</DefaultExpression>
       <TypeId>20</TypeId>
     </column>
-    <column id="89" parent="46" name="article_id">
+    <column id="91" parent="47" name="article_id">
       <Position>2</Position>
       <DataType>bigint|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1190</StateNumber>
       <TypeId>20</TypeId>
     </column>
-    <column id="90" parent="46" name="user_id">
+    <column id="92" parent="47" name="user_id">
       <Position>3</Position>
       <DataType>bigint|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1190</StateNumber>
       <TypeId>20</TypeId>
     </column>
-    <column id="91" parent="46" name="timestamp">
+    <column id="93" parent="47" name="timestamp">
       <Position>4</Position>
       <DataType>date|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1190</StateNumber>
       <TypeId>1082</TypeId>
     </column>
-    <column id="92" parent="46" name="content">
+    <column id="94" parent="47" name="content">
       <Position>5</Position>
       <DataType>text|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1190</StateNumber>
       <TypeId>25</TypeId>
     </column>
-    <index id="93" parent="46" name="comments_id_uindex">
+    <index id="95" parent="47" name="comments_id_uindex">
       <ObjectId>16843</ObjectId>
       <StateNumber>1191</StateNumber>
       <ColNames>id</ColNames>
@@ -1514,7 +1526,7 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>3124</ClassIds>
     </index>
-    <index id="94" parent="46" name="comments_pk">
+    <index id="96" parent="47" name="comments_pk">
       <ObjectId>16844</ObjectId>
       <StateNumber>1192</StateNumber>
       <ColNames>id</ColNames>
@@ -1524,14 +1536,14 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>3124</ClassIds>
     </index>
-    <key id="95" parent="46" name="comments_pk">
+    <key id="97" parent="47" name="comments_pk">
       <ObjectId>16845</ObjectId>
       <StateNumber>1192</StateNumber>
       <ColNames>id</ColNames>
       <Primary>1</Primary>
       <UnderlyingIndexName>comments_pk</UnderlyingIndexName>
     </key>
-    <foreign-key id="96" parent="46" name="comments_articles_id_fk">
+    <foreign-key id="98" parent="47" name="comments_articles_id_fk">
       <ObjectId>16846</ObjectId>
       <StateNumber>1195</StateNumber>
       <ColNames>article_id</ColNames>
@@ -1543,7 +1555,7 @@ AWD</Labels>
       <OnDelete>cascade</OnDelete>
       <OnUpdate>cascade</OnUpdate>
     </foreign-key>
-    <foreign-key id="97" parent="46" name="comments_users_id_fk">
+    <foreign-key id="99" parent="47" name="comments_users_id_fk">
       <ObjectId>16851</ObjectId>
       <StateNumber>1196</StateNumber>
       <ColNames>user_id</ColNames>
@@ -1555,7 +1567,7 @@ AWD</Labels>
       <OnDelete>cascade</OnDelete>
       <OnUpdate>cascade</OnUpdate>
     </foreign-key>
-    <column id="98" parent="47" name="id">
+    <column id="100" parent="48" name="id">
       <Position>1</Position>
       <DataType>integer|0s</DataType>
       <NotNull>1</NotNull>
@@ -1563,19 +1575,19 @@ AWD</Labels>
       <DefaultExpression>nextval(&apos;repairs_id_seq&apos;::regclass)</DefaultExpression>
       <TypeId>23</TypeId>
     </column>
-    <column id="99" parent="47" name="type_id">
+    <column id="101" parent="48" name="type_id">
       <Position>2</Position>
       <DataType>integer|0s</DataType>
       <StateNumber>1732</StateNumber>
       <TypeId>23</TypeId>
     </column>
-    <column id="100" parent="47" name="car_id">
+    <column id="102" parent="48" name="car_id">
       <Position>3</Position>
       <DataType>integer|0s</DataType>
       <StateNumber>1732</StateNumber>
       <TypeId>23</TypeId>
     </column>
-    <index id="101" parent="47" name="repairs_id_uindex">
+    <index id="103" parent="48" name="repairs_id_uindex">
       <ObjectId>25077</ObjectId>
       <StateNumber>1733</StateNumber>
       <ColNames>id</ColNames>
@@ -1584,7 +1596,7 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>1978</ClassIds>
     </index>
-    <index id="102" parent="47" name="repairs_pk">
+    <index id="104" parent="48" name="repairs_pk">
       <ObjectId>25078</ObjectId>
       <StateNumber>1734</StateNumber>
       <ColNames>id</ColNames>
@@ -1594,14 +1606,14 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>1978</ClassIds>
     </index>
-    <key id="103" parent="47" name="repairs_pk">
+    <key id="105" parent="48" name="repairs_pk">
       <ObjectId>25079</ObjectId>
       <StateNumber>1734</StateNumber>
       <ColNames>id</ColNames>
       <Primary>1</Primary>
       <UnderlyingIndexName>repairs_pk</UnderlyingIndexName>
     </key>
-    <foreign-key id="104" parent="47" name="repairs_type_id_fk">
+    <foreign-key id="106" parent="48" name="repairs_type_id_fk">
       <ObjectId>25067</ObjectId>
       <StateNumber>1732</StateNumber>
       <ColNames>type_id</ColNames>
@@ -1611,7 +1623,7 @@ AWD</Labels>
       <RefKeyName>type_pk</RefKeyName>
       <RefColNames>id</RefColNames>
     </foreign-key>
-    <foreign-key id="105" parent="47" name="repairs_cars_id_fk">
+    <foreign-key id="107" parent="48" name="repairs_cars_id_fk">
       <ObjectId>25072</ObjectId>
       <StateNumber>1732</StateNumber>
       <ColNames>car_id</ColNames>
@@ -1621,7 +1633,47 @@ AWD</Labels>
       <RefKeyName>cars_pk</RefKeyName>
       <RefColNames>id</RefColNames>
     </foreign-key>
-    <column id="106" parent="48" name="id">
+    <column id="108" parent="49" name="id">
+      <Position>1</Position>
+      <DataType>integer|0s</DataType>
+      <NotNull>1</NotNull>
+      <StateNumber>1741</StateNumber>
+      <DefaultExpression>nextval(&apos;test_id_seq&apos;::regclass)</DefaultExpression>
+      <TypeId>23</TypeId>
+    </column>
+    <column id="109" parent="49" name="text">
+      <Position>2</Position>
+      <DataType>text|0s</DataType>
+      <StateNumber>1741</StateNumber>
+      <TypeId>25</TypeId>
+    </column>
+    <index id="110" parent="49" name="test_id_uindex">
+      <ObjectId>25094</ObjectId>
+      <StateNumber>1742</StateNumber>
+      <ColNames>id</ColNames>
+      <Unique>1</Unique>
+      <AccessMethodId>403</AccessMethodId>
+      <CollationIds>0</CollationIds>
+      <ClassIds>1978</ClassIds>
+    </index>
+    <index id="111" parent="49" name="test_pk">
+      <ObjectId>25095</ObjectId>
+      <StateNumber>1743</StateNumber>
+      <ColNames>id</ColNames>
+      <Unique>1</Unique>
+      <Primary>1</Primary>
+      <AccessMethodId>403</AccessMethodId>
+      <CollationIds>0</CollationIds>
+      <ClassIds>1978</ClassIds>
+    </index>
+    <key id="112" parent="49" name="test_pk">
+      <ObjectId>25096</ObjectId>
+      <StateNumber>1743</StateNumber>
+      <ColNames>id</ColNames>
+      <Primary>1</Primary>
+      <UnderlyingIndexName>test_pk</UnderlyingIndexName>
+    </key>
+    <column id="113" parent="50" name="id">
       <Position>1</Position>
       <DataType>integer|0s</DataType>
       <NotNull>1</NotNull>
@@ -1629,14 +1681,14 @@ AWD</Labels>
       <DefaultExpression>nextval(&apos;type_id_seq&apos;::regclass)</DefaultExpression>
       <TypeId>23</TypeId>
     </column>
-    <column id="107" parent="48" name="name">
+    <column id="114" parent="50" name="name">
       <Position>2</Position>
       <DataType>varchar(64)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1719</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <index id="108" parent="48" name="type_id_uindex">
+    <index id="115" parent="50" name="type_id_uindex">
       <ObjectId>25041</ObjectId>
       <StateNumber>1720</StateNumber>
       <ColNames>id</ColNames>
@@ -1645,7 +1697,7 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>1978</ClassIds>
     </index>
-    <index id="109" parent="48" name="type_pk">
+    <index id="116" parent="50" name="type_pk">
       <ObjectId>25042</ObjectId>
       <StateNumber>1721</StateNumber>
       <ColNames>id</ColNames>
@@ -1655,14 +1707,14 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>1978</ClassIds>
     </index>
-    <key id="110" parent="48" name="type_pk">
+    <key id="117" parent="50" name="type_pk">
       <ObjectId>25043</ObjectId>
       <StateNumber>1721</StateNumber>
       <ColNames>id</ColNames>
       <Primary>1</Primary>
       <UnderlyingIndexName>type_pk</UnderlyingIndexName>
     </key>
-    <column id="111" parent="49" name="id">
+    <column id="118" parent="51" name="id">
       <Position>1</Position>
       <DataType>bigint|0s</DataType>
       <NotNull>1</NotNull>
@@ -1670,48 +1722,48 @@ AWD</Labels>
       <DefaultExpression>nextval(&apos;users_id_seq&apos;::regclass)</DefaultExpression>
       <TypeId>20</TypeId>
     </column>
-    <column id="112" parent="49" name="first_name">
+    <column id="119" parent="51" name="first_name">
       <Position>2</Position>
       <DataType>varchar(64)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1038</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="113" parent="49" name="last_name">
+    <column id="120" parent="51" name="last_name">
       <Position>3</Position>
       <DataType>varchar(64)|0s</DataType>
       <StateNumber>1038</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="114" parent="49" name="email">
+    <column id="121" parent="51" name="email">
       <Position>4</Position>
       <DataType>varchar(255)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1038</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="115" parent="49" name="password">
+    <column id="122" parent="51" name="password">
       <Position>5</Position>
       <DataType>varchar(255)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1038</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="116" parent="49" name="role">
+    <column id="123" parent="51" name="role">
       <Position>6</Position>
       <DataType>varchar(20)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1038</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="117" parent="49" name="status">
+    <column id="124" parent="51" name="status">
       <Position>7</Position>
       <DataType>varchar(20)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1038</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <index id="118" parent="49" name="users_pk">
+    <index id="125" parent="51" name="users_pk">
       <ObjectId>16785</ObjectId>
       <StateNumber>1038</StateNumber>
       <ColNames>id</ColNames>
@@ -1721,7 +1773,7 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>3124</ClassIds>
     </index>
-    <index id="119" parent="49" name="users_email_uindex">
+    <index id="126" parent="51" name="users_email_uindex">
       <ObjectId>16787</ObjectId>
       <StateNumber>1039</StateNumber>
       <ColNames>email</ColNames>
@@ -1731,14 +1783,14 @@ AWD</Labels>
       <CollationNames>default</CollationNames>
       <ClassIds>3126</ClassIds>
     </index>
-    <key id="120" parent="49" name="users_pk">
+    <key id="127" parent="51" name="users_pk">
       <ObjectId>16786</ObjectId>
       <StateNumber>1038</StateNumber>
       <ColNames>id</ColNames>
       <Primary>1</Primary>
       <UnderlyingIndexName>users_pk</UnderlyingIndexName>
     </key>
-    <column id="121" parent="50" name="id">
+    <column id="128" parent="52" name="id">
       <Position>1</Position>
       <DataType>integer|0s</DataType>
       <NotNull>1</NotNull>
@@ -1746,41 +1798,41 @@ AWD</Labels>
       <DefaultExpression>nextval(&apos;workers_id_seq&apos;::regclass)</DefaultExpression>
       <TypeId>23</TypeId>
     </column>
-    <column id="122" parent="50" name="first_name">
+    <column id="129" parent="52" name="first_name">
       <Position>2</Position>
       <DataType>varchar(32)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1714</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="123" parent="50" name="last_name">
+    <column id="130" parent="52" name="last_name">
       <Position>3</Position>
       <DataType>varchar(32)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1714</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="124" parent="50" name="specialty">
+    <column id="131" parent="52" name="specialty">
       <Position>4</Position>
       <DataType>varchar(32)|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1714</StateNumber>
       <TypeId>1043</TypeId>
     </column>
-    <column id="125" parent="50" name="employment_date">
+    <column id="132" parent="52" name="employment_date">
       <Position>5</Position>
       <DataType>date|0s</DataType>
       <NotNull>1</NotNull>
       <StateNumber>1714</StateNumber>
       <TypeId>1082</TypeId>
     </column>
-    <column id="126" parent="50" name="car_id">
+    <column id="133" parent="52" name="car_id">
       <Position>6</Position>
       <DataType>integer|0s</DataType>
       <StateNumber>1737</StateNumber>
       <TypeId>23</TypeId>
     </column>
-    <index id="127" parent="50" name="workers_id_uindex">
+    <index id="134" parent="52" name="workers_id_uindex">
       <ObjectId>25032</ObjectId>
       <StateNumber>1715</StateNumber>
       <ColNames>id</ColNames>
@@ -1789,7 +1841,7 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>1978</ClassIds>
     </index>
-    <index id="128" parent="50" name="workers_pk">
+    <index id="135" parent="52" name="workers_pk">
       <ObjectId>25033</ObjectId>
       <StateNumber>1716</StateNumber>
       <ColNames>id</ColNames>
@@ -1799,14 +1851,14 @@ AWD</Labels>
       <CollationIds>0</CollationIds>
       <ClassIds>1978</ClassIds>
     </index>
-    <key id="129" parent="50" name="workers_pk">
+    <key id="136" parent="52" name="workers_pk">
       <ObjectId>25034</ObjectId>
       <StateNumber>1716</StateNumber>
       <ColNames>id</ColNames>
       <Primary>1</Primary>
       <UnderlyingIndexName>workers_pk</UnderlyingIndexName>
     </key>
-    <foreign-key id="130" parent="50" name="workers_cars_id_fk">
+    <foreign-key id="137" parent="52" name="workers_cars_id_fk">
       <ObjectId>25080</ObjectId>
       <StateNumber>1738</StateNumber>
       <ColNames>car_id</ColNames>
@@ -1816,195 +1868,195 @@ AWD</Labels>
       <RefKeyName>cars_pk</RefKeyName>
       <RefColNames>id</RefColNames>
     </foreign-key>
-    <argument id="131" parent="51" name="_name">
+    <argument id="138" parent="53" name="_name">
       <Position>1</Position>
       <DataType>varchar|0s</DataType>
     </argument>
-    <argument id="132" parent="51" name="_surname">
+    <argument id="139" parent="53" name="_surname">
       <Position>2</Position>
       <DataType>varchar|0s</DataType>
     </argument>
-    <argument id="133" parent="51" name="_group_name">
+    <argument id="140" parent="53" name="_group_name">
       <Position>3</Position>
       <DataType>varchar|0s</DataType>
     </argument>
-    <argument id="134" parent="51" name="_avg_score">
+    <argument id="141" parent="53" name="_avg_score">
       <Position>4</Position>
       <DataType>real|0s</DataType>
     </argument>
-    <argument id="135" parent="51">
+    <argument id="142" parent="53">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>void|0s</DataType>
     </argument>
-    <argument id="136" parent="52">
+    <argument id="143" parent="54">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>trigger|0s</DataType>
-    </argument>
-    <argument id="137" parent="53">
-      <Position>1</Position>
-      <DataType>char|0s</DataType>
-    </argument>
-    <argument id="138" parent="53">
-      <Position>2</Position>
-      <DataType>char|0s</DataType>
-    </argument>
-    <argument id="139" parent="53">
-      <ArgumentDirection>R</ArgumentDirection>
-      <DataType>char|0s</DataType>
-    </argument>
-    <argument id="140" parent="54">
-      <Position>1</Position>
-      <DataType>char|0s</DataType>
-    </argument>
-    <argument id="141" parent="54">
-      <Position>2</Position>
-      <DataType>char|0s</DataType>
-    </argument>
-    <argument id="142" parent="54">
-      <ArgumentDirection>R</ArgumentDirection>
-      <DataType>char|0s</DataType>
-    </argument>
-    <argument id="143" parent="55">
-      <Position>1</Position>
-      <DataType>integer|0s</DataType>
     </argument>
     <argument id="144" parent="55">
-      <Position>2</Position>
-      <DataType>integer|0s</DataType>
+      <Position>1</Position>
+      <DataType>char|0s</DataType>
     </argument>
     <argument id="145" parent="55">
-      <ArgumentDirection>R</ArgumentDirection>
-      <DataType>integer|0s</DataType>
+      <Position>2</Position>
+      <DataType>char|0s</DataType>
     </argument>
-    <argument id="146" parent="56">
-      <Position>1</Position>
-      <DataType>integer|0s</DataType>
-    </argument>
-    <argument id="147" parent="56">
+    <argument id="146" parent="55">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>char|0s</DataType>
     </argument>
-    <argument id="148" parent="57">
+    <argument id="147" parent="56">
+      <Position>1</Position>
+      <DataType>char|0s</DataType>
+    </argument>
+    <argument id="148" parent="56">
+      <Position>2</Position>
+      <DataType>char|0s</DataType>
+    </argument>
+    <argument id="149" parent="56">
+      <ArgumentDirection>R</ArgumentDirection>
+      <DataType>char|0s</DataType>
+    </argument>
+    <argument id="150" parent="57">
+      <Position>1</Position>
+      <DataType>integer|0s</DataType>
+    </argument>
+    <argument id="151" parent="57">
+      <Position>2</Position>
+      <DataType>integer|0s</DataType>
+    </argument>
+    <argument id="152" parent="57">
+      <ArgumentDirection>R</ArgumentDirection>
+      <DataType>integer|0s</DataType>
+    </argument>
+    <argument id="153" parent="58">
+      <Position>1</Position>
+      <DataType>integer|0s</DataType>
+    </argument>
+    <argument id="154" parent="58">
+      <ArgumentDirection>R</ArgumentDirection>
+      <DataType>char|0s</DataType>
+    </argument>
+    <argument id="155" parent="59">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>trigger|0s</DataType>
     </argument>
-    <argument id="149" parent="58">
+    <argument id="156" parent="60">
       <Position>1</Position>
       <DataType>integer|0s</DataType>
     </argument>
-    <argument id="150" parent="58">
+    <argument id="157" parent="60">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>char|0s</DataType>
     </argument>
-    <argument id="151" parent="59">
+    <argument id="158" parent="61">
       <Position>1</Position>
       <DataType>integer|0s</DataType>
     </argument>
-    <argument id="152" parent="59">
+    <argument id="159" parent="61">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>char|0s</DataType>
     </argument>
-    <argument id="153" parent="60" name="_name">
+    <argument id="160" parent="62" name="_name">
       <Position>1</Position>
       <DataType>varchar|0s</DataType>
     </argument>
-    <argument id="154" parent="60" name="_surname">
+    <argument id="161" parent="62" name="_surname">
       <Position>2</Position>
       <DataType>varchar|0s</DataType>
     </argument>
-    <argument id="155" parent="60" name="_group_name">
+    <argument id="162" parent="62" name="_group_name">
       <Position>3</Position>
       <DataType>varchar|0s</DataType>
     </argument>
-    <argument id="156" parent="60">
+    <argument id="163" parent="62">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>void|0s</DataType>
     </argument>
-    <argument id="157" parent="61">
-      <Position>1</Position>
-      <DataType>integer|0s</DataType>
-    </argument>
-    <argument id="158" parent="61">
-      <ArgumentDirection>R</ArgumentDirection>
-      <DataType>char|0s</DataType>
-    </argument>
-    <argument id="159" parent="62">
-      <ArgumentDirection>R</ArgumentDirection>
-      <DataType>trigger|0s</DataType>
-    </argument>
-    <argument id="160" parent="63">
-      <Position>1</Position>
-      <DataType>integer|0s</DataType>
-    </argument>
-    <argument id="161" parent="63">
-      <Position>2</Position>
-      <DataType>char|0s</DataType>
-    </argument>
-    <argument id="162" parent="63">
-      <Position>3</Position>
-      <DataType>date|0s</DataType>
-    </argument>
-    <argument id="163" parent="63">
-      <Position>4</Position>
-      <DataType>integer|0s</DataType>
-    </argument>
     <argument id="164" parent="63">
-      <Position>5</Position>
+      <Position>1</Position>
       <DataType>integer|0s</DataType>
     </argument>
     <argument id="165" parent="63">
-      <Position>6</Position>
-      <DataType>integer|0s</DataType>
-    </argument>
-    <argument id="166" parent="63">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>char|0s</DataType>
     </argument>
-    <argument id="167" parent="64">
+    <argument id="166" parent="64">
+      <ArgumentDirection>R</ArgumentDirection>
+      <DataType>trigger|0s</DataType>
+    </argument>
+    <argument id="167" parent="65">
       <Position>1</Position>
       <DataType>integer|0s</DataType>
     </argument>
-    <argument id="168" parent="64">
+    <argument id="168" parent="65">
       <Position>2</Position>
-      <DataType>integer|0s</DataType>
+      <DataType>char|0s</DataType>
     </argument>
-    <argument id="169" parent="64">
+    <argument id="169" parent="65">
       <Position>3</Position>
-      <DataType>integer|0s</DataType>
+      <DataType>date|0s</DataType>
     </argument>
-    <argument id="170" parent="64">
+    <argument id="170" parent="65">
       <Position>4</Position>
       <DataType>integer|0s</DataType>
     </argument>
-    <argument id="171" parent="64">
+    <argument id="171" parent="65">
       <Position>5</Position>
       <DataType>integer|0s</DataType>
     </argument>
-    <argument id="172" parent="64">
+    <argument id="172" parent="65">
+      <Position>6</Position>
+      <DataType>integer|0s</DataType>
+    </argument>
+    <argument id="173" parent="65">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>char|0s</DataType>
     </argument>
-    <argument id="173" parent="65">
+    <argument id="174" parent="66">
       <Position>1</Position>
       <DataType>integer|0s</DataType>
     </argument>
-    <argument id="174" parent="65">
+    <argument id="175" parent="66">
       <Position>2</Position>
-      <DataType>char|0s</DataType>
+      <DataType>integer|0s</DataType>
     </argument>
-    <argument id="175" parent="65">
+    <argument id="176" parent="66">
       <Position>3</Position>
-      <DataType>char|0s</DataType>
+      <DataType>integer|0s</DataType>
     </argument>
-    <argument id="176" parent="65">
+    <argument id="177" parent="66">
+      <Position>4</Position>
+      <DataType>integer|0s</DataType>
+    </argument>
+    <argument id="178" parent="66">
+      <Position>5</Position>
+      <DataType>integer|0s</DataType>
+    </argument>
+    <argument id="179" parent="66">
       <ArgumentDirection>R</ArgumentDirection>
       <DataType>char|0s</DataType>
     </argument>
-    <argument id="177" parent="66">
+    <argument id="180" parent="67">
+      <Position>1</Position>
+      <DataType>integer|0s</DataType>
+    </argument>
+    <argument id="181" parent="67">
+      <Position>2</Position>
+      <DataType>char|0s</DataType>
+    </argument>
+    <argument id="182" parent="67">
+      <Position>3</Position>
+      <DataType>char|0s</DataType>
+    </argument>
+    <argument id="183" parent="67">
+      <ArgumentDirection>R</ArgumentDirection>
+      <DataType>char|0s</DataType>
+    </argument>
+    <argument id="184" parent="68">
       <ArgumentDirection>T</ArgumentDirection>
       <DataType>table(&quot;car&quot; char, &quot;sold&quot; integer)|0v</DataType>
     </argument>
-    <argument id="178" parent="67">
+    <argument id="185" parent="69">
       <ArgumentDirection>T</ArgumentDirection>
       <DataType>table(&quot;car&quot; char)|0v</DataType>
     </argument>
