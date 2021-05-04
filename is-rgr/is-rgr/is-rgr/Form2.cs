@@ -52,5 +52,43 @@ namespace is_rgr
             dataAdapter.Fill(dataSet); //заполнение объекта класса DataAdapter данными из таблицы 
             dataGridView1.DataSource = dataSet.Tables[0]; //заполнение dataGridView1 данными из таблицы  
         }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            var changedRows = ((DataTable)dataGridView1.DataSource).GetChanges(DataRowState.Modified); //получаем изменения в таблице
+            if (changedRows != null) //если изменения есть
+            {
+                foreach (DataRow row in changedRows.Rows) //цикл перебора всех измененных строк
+                {
+                    NpgsqlCommand updateCommand = null;
+                    switch (treeView1.SelectedNode.Index)
+                    {
+                        case 0: updateCommand = new NpgsqlCommand(
+                            "UPDATE cars SET type_id = " + row["type_id"] + ", registration_number = '" + row["registration_number"] + "', date_of_receipt = '" + 
+                            row["date_of_receipt"] + "', malfunction_description = '" + row["malfunction_description"] + "', repair_completion_date = '" + 
+                            row["repair_completion_date"] + "', cost = " + row["cost"] + " WHERE id = " + row["id"] + ";", connection);
+                            break;
+                        case 1: updateCommand = new NpgsqlCommand(
+                                "UPDATE repairs SET type_id = " + row["type_id"] + ", car_id = " + row["car_id"] + " WHERE id = " + row["id"] + ";", connection);
+                            break;
+                        case 2: updateCommand = new NpgsqlCommand(
+                                "UPDATE type SET name = '" + row["name"] + "' WHERE id = " + row["id"] + ";", connection);
+                            break;
+                        case 3: updateCommand = new NpgsqlCommand(
+                                "UPDATE workers SET first_name = '" + row["first_name"] + "', last_name = '" + row["last_name"] + "', specialty = '" + 
+                                row["specialty"] + "', employment_date = '" + row["employment_date"] + "', car_id = " + 
+                                row["car_id"] + " WHERE id = " + row["id"] + ";", connection);
+                            break;
+                    }
+
+                    dataAdapter.UpdateCommand = updateCommand; //установка свойства UpdateCommand объекта класса DataSet с командой обновления записи в таблице
+                    dataAdapter.Update(dataSet.Tables[0]); //обновление данных в таблице БД
+                }
+            }
+            else //если изменений нет
+            {
+                MessageBox.Show("Нет изменений для обновления", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error); //вывести об этом сообщение
+            }
+        }
     }
 }
