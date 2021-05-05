@@ -26,28 +26,28 @@ namespace is_rgr
             form5 = new Form5(this);
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void button3_Click(object sender, EventArgs e) //обработчик события нажатия на кнопку "Добавление, обновление и удаление данных"
         {
-            form2.Show();
-            Hide();
+            form2.Show(); //показать форму 2
+            Hide(); //скрыть форму 1
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void button2_Click(object sender, EventArgs e) //обработчик события нажатия на кнопку "Справки о машинах, находящихся в ремонте"
         {
-            form3.Show();
-            Hide();
+            form3.Show(); //показать форму 3
+            Hide(); //скрыть форму 1
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void button1_Click(object sender, EventArgs e) //обработчик события нажатия на кнопку "Справки о доходах мастерской"
         {
-            form4.Show();
-            Hide();
+            form4.Show(); //показать форму 4
+            Hide(); //скрыть форму 1
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void button4_Click(object sender, EventArgs e) //обработчик события нажатия на кнопку "Списки рабочих, участвующих в ремонте машин"
         {
-            form5.Show();
-            Hide();
+            form5.Show(); //показать форму 5
+            Hide(); //скрыть форму 1
         }
     }
 }
